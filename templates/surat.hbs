@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{surat.nomorSurat}}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .kop-surat {
+            text-align: center;
+            border-bottom: 3px solid #000;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        .kop-surat img {
+            max-height: 100px;
+            margin-bottom: 10px;
+        }
+        .kop-surat h1, .kop-surat h2, .kop-surat h3 {
+            margin: 5px 0;
+            padding: 0;
+        }
+        .isi-surat {
+            margin: 30px 0;
+        }
+        .tanda-tangan {
+            margin-top: 50px;
+            text-align: right;
+        }
+        .ttd-container {
+            display: inline-block;
+            text-align: center;
+            margin-left: 10px;
+        }
+        .halaman {
+            page-break-after: always;
+        }
+        @media print {
+            body {
+                margin: 0;
+                padding: 15mm;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="kop-surat">
+        {{#if logoPath}}
+        <img src="{{logoPath}}" alt="Logo Instansi">
+        {{/if}}
+        <h1>{{kop.namaInstansi}}</h1>
+        <h2>{{kop.alamat}}</h2>
+        <h3>{{kop.kota}}, {{kop.provinsi}}</h3>
+    </div>
+    
+    <div class="isi-surat">
+        <table width="100%">
+            <tr>
+                <td width="20%">Nomor Surat</td>
+                <td width="2%">:</td>
+                <td>{{surat.nomorSurat}}</td>
+            </tr>
+            <tr>
+                <td>Tanggal</td>
+                <td>:</td>
+                <td>{{formatTanggal surat.tanggal}}</td>
+            </tr>
+            <tr>
+                <td>Kepada</td>
+                <td>:</td>
+                <td>{{surat.penerima}}</td>
+            </tr>
+            <tr>
+                <td>Perihal</td>
+                <td>:</td>
+                <td>{{surat.perihal}}</td>
+            </tr>
+        </table>
+        
+        <br><br>
+        
+        <p>{{surat.isi}}</p>
+        
+        <div class="tanda-tangan">
+            {{#each tandaTangan}}
+            <div class="ttd-container">
+                <p>{{this.jabatan}}</p>
+                <br><br><br>
+                <p><u>{{this.nama}}</u></p>
+                <p>{{this.nip}}</p>
+                <p>{{this.pangkat}}</p>
+            </div>
+            {{/each}}
+        </div>
+    </div>
+</body>
+</html>
